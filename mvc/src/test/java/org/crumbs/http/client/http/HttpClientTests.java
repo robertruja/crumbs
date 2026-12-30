@@ -4,18 +4,15 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.crumbs.core.annotation.CrumbsApplication;
-import org.crumbs.core.context.CrumbsApp;
-import org.crumbs.core.context.CrumbsContext;
 import org.crumbs.http.client.http.impl.sun.RequestBuilder;
 import org.crumbs.http.client.http.model.HttpStatus;
 import org.crumbs.http.client.http.model.Response;
+import org.crumbs.http.mvc.BaseIT;
 import org.crumbs.http.mvc.annotation.Handler;
 import org.crumbs.http.mvc.annotation.HandlerRoot;
 import org.crumbs.http.mvc.annotation.RequestBody;
 import org.crumbs.http.common.model.HttpMethod;
 import org.crumbs.http.common.model.Mime;
-import org.crumbs.http.mvc.http.impl.sun.Server;
 import org.crumbs.http.mvc.model.ResponseEntity;
 import org.crumbs.json.JsonMapper;
 import org.crumbs.json.exception.JsonMarshalException;
@@ -24,16 +21,13 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@CrumbsApplication
-public class HttpClientTests {
+public class HttpClientTests extends BaseIT {
 
     private static final String HANDLER_PATH = "/http-client-test";
-    private static final String URL = "http://localhost:9009" + HANDLER_PATH;
+    private static final String URL = BASE_URL + HANDLER_PATH;
 
     @Test
     public void shouldSendGetRequest() throws JsonUnmarshalException, JsonMarshalException, IllegalAccessException {
-
-        CrumbsContext context = CrumbsApp.run(HttpClientTests.class);
 
         HttpClient client = context.getCrumbsWithInterface(HttpClient.class).get(0);
 
@@ -57,10 +51,6 @@ public class HttpClientTests {
 
         assertEquals("10aaa", mapper.unmarshal(response.getBody(), SomeResponsePayload.class)
                 .getNamaAge());
-
-
-        Server server = context.getCrumb(Server.class);
-        server.stop();
 
     }
 

@@ -2,39 +2,14 @@ package org.crumbs.http.mvc.handler;
 
 import org.crumbs.http.client.http.model.HttpMethod;
 import org.crumbs.http.client.http.model.HttpStatus;
-import org.crumbs.http.client.rest.RestClient;
 import org.crumbs.http.client.rest.model.RequestEntity;
 import org.crumbs.http.client.rest.model.ResponseEntity;
-import org.crumbs.core.annotation.CrumbsApplication;
-import org.crumbs.core.context.CrumbsApp;
-import org.crumbs.core.context.CrumbsContext;
-import org.crumbs.http.mvc.http.impl.sun.Server;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
+import org.crumbs.http.mvc.BaseIT;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@CrumbsApplication
-public class PathFindTests {
-    private static final String BASE_URL = "http://localhost:8008";
-
-
-    static RestClient client;
-    static Server server;
-
-    @BeforeAll
-    public static void init() {
-        CrumbsContext context = CrumbsApp.run(PathFindTests.class);
-
-        client = context.getCrumbsWithInterface(RestClient.class).get(0);
-        server = context.getCrumb(Server.class);
-    }
-
-    @AfterAll
-    public static void destroy() {
-        server.stop();
-    }
+public class PathFindTests extends BaseIT {
 
     @Test
     public void shouldReturnReturnOk() {

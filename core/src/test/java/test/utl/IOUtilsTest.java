@@ -12,6 +12,13 @@ public class IOUtilsTest {
     public void shouldCorrectlyTransformIsToByteArray() {
         InputStream is = this.getClass().getClassLoader().getResourceAsStream("testIOUtilStream.txt");
         byte[] out = IOUtils.readInputStream(is);
-        Assertions.assertEquals("SomeInputLine", new String(out).trim());
+        Assertions.assertEquals("SomeInputLine", new String(out));
+    }
+
+    @Test
+    public void shouldCorrectlyTransformIsToByteArrayPut() {
+        InputStream is = this.getClass().getClassLoader().getResourceAsStream("testIOUtilStream2.txt");
+        byte[] out = IOUtils.readInputStream(is);
+        Assertions.assertEquals("put", new String(out));
     }
 }

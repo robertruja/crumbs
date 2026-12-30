@@ -3,6 +3,8 @@ package org.crumbs.http.mvc.http.impl.sun;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
+import lombok.Getter;
+import lombok.Setter;
 import org.crumbs.core.annotation.Crumb;
 import org.crumbs.core.annotation.CrumbInit;
 import org.crumbs.core.annotation.CrumbRef;
@@ -26,11 +28,13 @@ public class Server {
 
     private Logger log = Logger.getLogger(Server.class);
 
+    @Setter
     @Property("crumbs.mvc.server.enabled")
     private Boolean serverEnabled = true;
 
     @Property("crumbs.mvc.server.host")
     private String host;
+    @Setter
     @Property("crumbs.mvc.server.port")
     private Integer port;
 
@@ -39,9 +43,12 @@ public class Server {
 
     private HttpServer server;
 
+    @Getter
+    private volatile boolean started;
+
     @CrumbInit
-    public void start() {
-        if (serverEnabled) {
+    public synchronized void start() {
+        if (serverEnabled && !started) {
             if (host == null) {
                 host = LOCALHOST;
             }
@@ -62,6 +69,7 @@ public class Server {
                     }
                 });
                 server.start();
+                started = true;
             } catch (IOException e) {
                 throw new CrumbsMVCInitException("Could not start server due to exception", e);
             }
@@ -75,11 +83,4 @@ public class Server {
         log.info("Server stopped");
     }
 
-    public void setServerEnabled(Boolean serverEnabled) {
-        this.serverEnabled = serverEnabled;
-    }
-
-    public void setPort(Integer port) {
-        this.port = port;
-    }
 }

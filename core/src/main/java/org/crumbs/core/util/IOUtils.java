@@ -15,22 +15,27 @@ public class IOUtils {
             byte[] buff = new byte[buffLen];
             byte[] res = new byte[buffLen];
 
-            int size = 0;
-            int read = 0;
+            int totalBytesRead = 0;
+            int lastRead = 0;
             int offset = 0;
 
-            while(read > -1) {
-                read = is.read(buff, 0, buff.length);
-                size = size + read;
-                if(size > res.length) {
-                    byte[] tmp = new byte[size];
+            while(lastRead > -1) {
+                lastRead = is.read(buff, 0, buff.length);
+                if(lastRead > 0) {
+                    totalBytesRead = totalBytesRead + lastRead;
+                }
+                // ensure capacity
+                if(totalBytesRead > res.length) {
+                    byte[] tmp = new byte[totalBytesRead*2];
                     System.arraycopy(tmp, 0, res, 0, res.length);
                     res = tmp;
                 }
-                if (read >= 0) System.arraycopy(buff, 0, res, offset, read);
-                offset = offset + read;
+                if (lastRead >= 0) System.arraycopy(buff, 0, res, offset, lastRead);
+                offset = offset + lastRead;
             }
-            return res;
+            byte[] tmp2 = new byte[totalBytesRead];
+            System.arraycopy(res, 0, tmp2, 0, totalBytesRead);
+            return tmp2;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

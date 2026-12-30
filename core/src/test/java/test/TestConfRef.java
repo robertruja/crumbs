@@ -13,12 +13,12 @@ public class TestConfRef {
     public void TestConfRef() {
         Map<String, String> props = ConfigLoader.loadProperties();
 
-        assertEquals("prefix_some-test_suffix", props.get("test.ref"));
+        assertEquals("prefix_some-test1_suffix", props.get("test.ref"));
     }
 
     @Test
     public void shouldReplacePropFromEnv() {
-        System.setProperty("test.some", "sys-some-test");
+        System.setProperty("test.some1", "sys-some-test");
 
         Map<String, String> props = ConfigLoader.loadProperties();
 
@@ -29,7 +29,7 @@ public class TestConfRef {
     public void TestConfRefNoSuffix() {
         Map<String, String> props = ConfigLoader.loadProperties();
 
-        assertEquals("prefixsome-test", props.get("test.ref2"));
+        assertEquals("prefixsome-test1", props.get("test.ref2"));
     }
 
     @Test
@@ -37,7 +37,7 @@ public class TestConfRef {
         System.setProperty("non.existent", "test");
         Map<String, String> props = ConfigLoader.loadProperties();
 
-        assertEquals("prefixsome-test", props.get("test.ref2"));
+        assertEquals("prefixsome-test1", props.get("test.ref2"));
         assertEquals("test", props.get("non.existent"));
     }
 

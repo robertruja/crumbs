@@ -77,6 +77,7 @@ public class RestClientImpl implements RestClient {
 
     private boolean hasMime(Mime mime, Map<String, List<String>> headers) {
         List<String> contentType = headers.get("Content-Type");
-        return contentType != null && contentType.stream().anyMatch(ctype -> mime.equals(Mime.fromValue(ctype)));
+        return contentType != null && contentType.stream()
+                .anyMatch(ctype -> mime.equals(Mime.fromValue(ctype)));
     }
 }
